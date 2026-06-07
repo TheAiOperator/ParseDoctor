@@ -1,0 +1,18 @@
+{
+  "name": "parse-doctor-server",
+  "version": "1.0.0",
+  "description": "ParseDoctor backend for TBC Anniversary Warcraft Logs API v2 data.",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

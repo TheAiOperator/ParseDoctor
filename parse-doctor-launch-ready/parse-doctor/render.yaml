@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: parse-doctor
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: WARCRAFTLOGS_AUTH_BASE_URL
+        value: https://www.warcraftlogs.com
+      - key: WARCRAFTLOGS_BASE_URL
+        value: https://fresh.warcraftlogs.com
+      - key: WARCRAFTLOGS_REDIRECT_URI
+        value: https://parsedoctor.theaioperator.dev/auth/warcraftlogs/callback
+      - key: WARCRAFTLOGS_CLIENT_ID
+        sync: false
+      - key: WARCRAFTLOGS_CLIENT_SECRET
+        sync: false

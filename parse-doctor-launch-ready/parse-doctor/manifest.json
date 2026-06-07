@@ -1,0 +1,24 @@
+{
+  "name": "ParseDoctor",
+  "short_name": "ParseDoctor",
+  "description": "TBC Anniversary parse diagnosis dashboard.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050704",
+  "theme_color": "#050704",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23050704'/%3E%3Cpath d='M48 136V48h47c22 0 37 13 37 33s-15 34-37 34H75v21H48zm27-44h18c8 0 13-4 13-11s-5-11-13-11H75v22z' fill='%2357d657'/%3E%3Cpath d='M133 128l11-11 11 11-11 11-11-11zM136 46h18v55h-18V46z' fill='%23d4af37'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23050704'/%3E%3Cpath d='M122 362V130h124c58 0 98 35 98 87 0 53-40 90-98 90h-52v55h-72zm72-115h47c21 0 34-11 34-30 0-18-13-29-34-29h-47v59z' fill='%2357d657'/%3E%3Cpath d='M355 340l30-30 30 30-30 30-30-30zM362 124h48v148h-48V124z' fill='%23d4af37'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

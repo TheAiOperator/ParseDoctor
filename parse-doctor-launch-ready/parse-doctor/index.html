@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParseDoctor</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#050704" />
+  <meta name="description" content="TBC Anniversary parse diagnosis dashboard powered by Warcraft Logs data." />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">TBC Anniversary Parse Diagnosis</p>
+        <h1>ParseDoctor</h1>
+      </div>
+      <div class="status-pill" id="apiStatus">
+        <span class="status-dot"></span>
+        <span id="apiStatusText">Checking API</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="selector-card">
+        <div class="section-heading">
+          <p class="eyebrow">Diagnosis Setup</p>
+          <h2>Choose your target</h2>
+        </div>
+
+        <div class="selector-grid">
+          <label>Game Version<select id="gameVersionSelect"></select></label>
+          <label>Raid<select id="raidSelect"></select></label>
+          <label>Boss<select id="bossSelect"></select></label>
+          <label>Class<select id="classSelect"></select></label>
+          <label>Spec<select id="specSelect"></select></label>
+        </div>
+
+        <button class="primary-button" id="fetchButton">Diagnose Parse Targets</button>
+      </section>
+
+      <section class="meta-row">
+        <div><span class="meta-label">Source</span><strong id="sourceBadge">Unknown</strong></div>
+        <div><span class="meta-label">Last Updated</span><strong id="lastUpdated">Not loaded</strong></div>
+      </section>
+
+      <section class="state-card hidden" id="loadingState">
+        <div class="loader"></div>
+        <p>Loading parse intelligence...</p>
+      </section>
+
+      <section class="state-card error-card hidden" id="errorState">
+        <h3>Could not load data</h3>
+        <p id="errorMessage">Something went wrong.</p>
+      </section>
+
+
+      <section class="compare-card" id="userAuthCard">
+        <div class="section-heading">
+          <p class="eyebrow">Warcraft Logs User Auth</p>
+          <h2>Optional archived report access</h2>
+          <p class="helper-text">Connect a Warcraft Logs account only if you want to test archived event access for future rotation, buff, and cooldown diagnostics. Core parse targets do not require user login.</p>
+        </div>
+
+        <div class="auth-status-row">
+          <div><span class="meta-label">User Auth</span><strong id="userAuthStatus">Checking...</strong></div>
+          <div><span class="meta-label">Endpoint</span><strong>/api/v2/user</strong></div>
+        </div>
+
+        <p class="helper-text" id="userAuthMessage">Core parse diagnosis works without user login. Use Connect Warcraft Logs only for optional archived-event diagnostics.</p>
+
+        <div class="auth-button-row">
+          <a class="secondary-button auth-link-button" id="userAuthConnectLink" href="/auth/warcraftlogs/login">Connect Warcraft Logs</a>
+          <button class="secondary-button" id="userAuthCheckButton" type="button">Check Connection</button>
+          <button class="secondary-button" id="userAuthTestButton" type="button">Verify Account API</button>
+          <button class="secondary-button" id="userAuthRotationButton" type="button">Test Archived Events</button>
+          <button class="secondary-button danger-button" id="userAuthLogoutButton" type="button">Disconnect</button>
+        </div>
+
+        <pre class="diagnostic-output hidden" id="userAuthResult"></pre>
+      </section>
+
+      <section class="compare-card" id="compareCard">
+        <div class="section-heading">
+          <p class="eyebrow">Character Compare</p>
+          <h2>Compare your logged performance</h2>
+          <p class="helper-text">Enter a Warcraft Logs character and server to compare that character's best logged DPS and kill speed against the selected boss/spec thresholds.</p>
+        </div>
+
+        <div class="compare-grid">
+          <label>Character Name<input id="characterNameInput" type="text" placeholder="Example: Yourmage" autocomplete="off" /></label>
+          <label>Server Slug<input id="serverSlugInput" type="text" placeholder="Example: faerlina" autocomplete="off" /></label>
+          <label>Region
+            <select id="serverRegionSelect">
+              <option value="US">US</option>
+              <option value="EU">EU</option>
+              <option value="KR">KR</option>
+              <option value="TW">TW</option>
+              <option value="CN">CN</option>
+            </select>
+          </label>
+        </div>
+
+        <button class="secondary-button" id="compareButton" type="button">Compare Character</button>
+
+        <div class="compare-result hidden" id="compareResult">
+          <div class="compare-result-header">
+            <div>
+              <span class="meta-label">Character</span>
+              <strong id="compareCharacterName">-</strong>
+            </div>
+            <div>
+              <span class="meta-label">Best Logged DPS</span>
+              <strong id="compareCharacterDps">-</strong>
+            </div>
+            <div>
+              <span class="meta-label">Logged Kill Time</span>
+              <strong id="compareCharacterKillTime">-</strong>
+            </div>
+          </div>
+
+          <p class="compare-summary" id="compareSummary">-</p>
+
+          <div class="compare-target-grid">
+            <div class="compare-target-box">
+              <span>Vs 99 DPS</span>
+              <strong id="compareDps99">-</strong>
+              <small id="compareDps99Detail">-</small>
+            </div>
+            <div class="compare-target-box">
+              <span>Vs 100 DPS</span>
+              <strong id="compareDps100">-</strong>
+              <small id="compareDps100Detail">-</small>
+            </div>
+            <div class="compare-target-box">
+              <span>Vs Top Avg Kill</span>
+              <strong id="compareKillAverage">-</strong>
+              <small id="compareKillAverageDetail">-</small>
+            </div>
+            <div class="compare-target-box">
+              <span>Vs Fastest Kill</span>
+              <strong id="compareKillFastest">-</strong>
+              <small id="compareKillFastestDetail">-</small>
+            </div>
+          </div>
+
+          <a class="log-link compare-report-link hidden" id="compareReportLink" href="#" target="_blank" rel="noreferrer">Open Character Report</a>
+        </div>
+      </section>
+
+      <section class="dashboard" id="dashboard">
+        <article class="dashboard-card expanded" data-card>
+          <button class="card-toggle" type="button"><span>DPS Target</span><span class="chevron">⌄</span></button>
+          <div class="card-content">
+            <div class="target-grid">
+              <div class="target-box"><span>95 Parse</span><strong id="p95">-</strong></div>
+              <div class="target-box highlight"><span>99 Parse</span><strong id="p99">-</strong></div>
+              <div class="target-box"><span>100 Parse</span><strong id="p100">-</strong></div>
+              <div class="target-box safe"><span>Safe 99 Chase</span><strong id="safe99">-</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="dashboard-card" data-card>
+          <button class="card-toggle" type="button"><span>Kill Time Target</span><span class="chevron">⌄</span></button>
+          <div class="card-content">
+            <div class="kill-time-list">
+              <div><span>Average Top Kill Time</span><strong id="averageTop">-</strong></div>
+              <div><span>Fastest Top Kill Time</span><strong id="fastestTop">-</strong></div>
+              <div><span>Recommended Target</span><strong id="recommendedKillTime">-</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="dashboard-card" data-card>
+          <button class="card-toggle" type="button"><span>Top 5 Recent Logs</span><span class="chevron">⌄</span></button>
+          <div class="card-content"><div id="topLogsList" class="top-logs-list"></div></div>
+        </article>
+
+        <article class="dashboard-card" data-card>
+          <button class="card-toggle" type="button"><span>Observed Rotation Pattern From Top Logs</span><span class="chevron">⌄</span></button>
+          <div class="card-content">
+            <div class="rotation-grid">
+              <div><span>Opener</span><p id="rotationOpener">-</p></div>
+              <div><span>Cooldowns</span><p id="rotationCooldowns">-</p></div>
+              <div><span>Priority</span><p id="rotationPriority">-</p></div>
+              <div><span>Notes</span><p id="rotationNotes">-</p></div>
+              <div><span>Confidence</span><p id="rotationConfidence">-</p></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="./data/mock-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
